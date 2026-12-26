@@ -1402,6 +1402,27 @@ body:has(#tfs:not(.out)) .app{visibility:hidden}
 .st .ntf-r:nth-of-type(2)::before{--c:#C4382E;--ic:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23C4382E' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M12 4l9 16H3zM12 10v4M12 17h.01'/%3E%3C/svg%3E")}
 .st .ntf-r:nth-of-type(3)::before{--c:#0B8A86;--ic:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%230B8A86' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 20V11M12 20V4M19 20v-6'/%3E%3C/svg%3E")}
 :root[data-theme=sapphire] .st .st-tile.acc1,:root[data-theme=onyx] .st .st-tile.acc1,:root[data-theme=plum] .st .st-tile.acc1,:root[data-theme=lavender] .st .st-tile.acc1{color:#fff}
+/* Pengaturan: rapikan jarak */
+.st{gap:12px;padding-bottom:12px}
+.st h4{margin:14px 6px 0;font-size:14px;line-height:1.3}
+.st-look{padding:18px 16px;gap:14px}
+.st .st-sw{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));justify-items:center;row-gap:14px;overflow:visible;padding:4px 0}
+.st-tile .st-coins,.st-tile .st-bar{margin-top:auto}
+.st-tile .st-coins{height:28px;padding-top:6px}
+.st-tile .st-bar{margin-bottom:9px}
+.st-tile>small{margin-bottom:8px}
+.st .card.ntf{padding:6px 16px}
+.st .ntf-h{min-height:72px;padding:6px 0}
+.st .ntf-h+.ntf-b{margin-top:0}
+.st .ntf[data-on="0"] .ntf-b{display:none}
+.st .ntf-r{align-items:flex-start;padding:16px 0}
+.st .ntf-r>.ntfsw{align-self:center}
+.st .ntf-w{margin:0 0 12px}
+.st .ntf-l{display:flex;flex-direction:column;align-items:stretch;gap:0;margin:0;padding:0;border-top:1px solid var(--line)}
+.st .ntf-l button{width:100%;min-height:48px;margin:0;padding:0;border:0;border-radius:0;background:none;text-align:left}
+.st .ntf-l button+button{border-top:1px solid var(--line)}
+.st-list{padding:4px 16px}
+.st .st-list button{min-height:72px}
 </style>
 </head>
 <body class="sp"><div class="ob" id="ob" role="dialog" aria-label="Selamat datang"><div class="ob-art" id="oba"></div><h1><span><i style="--d:.45s">Wah Rizy</i></span><span><i style="--d:.58s">lagi nih.</i></span></h1><p>Catat pemasukan, pengeluaran, dan tabunganmu di satu tempat.</p><button class="go" id="go">Ayo Hitung</button></div><div class="app" id="view"></div><nav class="nav" id="nav"><span class="ind" id="ind"></span></nav><div id="modalroot"></div>
@@ -1453,7 +1474,7 @@ function setTheme(k){theme=k;saveUI();applyTheme();let mc=document.getElementByI
 const NAVL={home:'Beranda',transactions:'Transaksi',budget:'Budget',reports:'Laporan'};
 function setLang(k){if(k===lang)return;lang=k;saveUI();document.documentElement.lang=k;document.querySelectorAll('#nav button').forEach(b=>{let l=tr(NAVL[b.dataset.t]);b.lastChild.nodeValue=l;b.setAttribute('aria-label',l)});render();openSettings()}
 
-Object.assign(EN,{"Hari mencatat":"Days logged","Ubah nama":"Edit name","Nama kamu":"Your name","Tampilan":"Appearance","Data kamu":"Your data","Cadangkan data (JSON)":"Back up data (JSON)","Simpan semua data ke satu file":"Save all data to one file","Pulihkan dari cadangan":"Restore from backup","Pilih file JSON dari HP":"Pick a JSON file from your phone","Semua riwayat dalam satu tabel":"All history in one table","Ya, hapus":"Yes, delete","Batal":"Cancel","Kelola rekening":"Manage accounts","Kelola kategori & budget":"Manage categories & budget","Notifikasi tes dikirim.":"Test notification sent.","Tema VIP":"VIP themes","Tema VIP ›":"VIP themes ›","Kembali":"Back"});
+Object.assign(EN,{"Aktifkan notifikasi":"Turn on notifications","Hari mencatat":"Days logged","Ubah nama":"Edit name","Nama kamu":"Your name","Tampilan":"Appearance","Data kamu":"Your data","Cadangkan data (JSON)":"Back up data (JSON)","Simpan semua data ke satu file":"Save all data to one file","Pulihkan dari cadangan":"Restore from backup","Pilih file JSON dari HP":"Pick a JSON file from your phone","Semua riwayat dalam satu tabel":"All history in one table","Ya, hapus":"Yes, delete","Batal":"Cancel","Kelola rekening":"Manage accounts","Kelola kategori & budget":"Manage categories & budget","Notifikasi tes dikirim.":"Test notification sent.","Tema VIP":"VIP themes","Tema VIP ›":"VIP themes ›","Kembali":"Back"});
 Object.assign(EN,{"Semua":"All","Rincian ›":"Details ›"});
 Object.assign(EN,{"Hari ini":"Today","Kemarin":"Yesterday","Tanggal lain":"Other date","Semua saldo":"Max","Hapus jumlah":"Clear amount"});
 Object.assign(EN,{"Dari":"From","Ke":"To","Transfer berhasil":"Transfer complete","Kirim transfer":"Send transfer","Ketuk kartu untuk ganti rekening":"Tap a card to switch account","Tambah rekening dulu untuk transfer.":"Add another account first to transfer.","Misalnya: pindah dana":"e.g. move funds"});
@@ -2114,7 +2135,7 @@ function editTx(id){let t=state.tx.find(x=>x.id===id);if(t.debtId)return toast('
 function deleteTx(id){let t=state.tx.find(x=>x.id===id);if(!t||gone.has(id))return;gone.add(id);let fin=()=>{gone.delete(id);applyBalance(t,-1);state.tx=state.tx.filter(x=>x.id!==id);save();render();undoToast(t)},r=document.querySelector(`.tx[data-id="${id}"]`);if(!r||RM())return fin();let a=r.nextElementSibling,els=[r];if(a&&a.classList.contains('txact'))els.push(a);els.forEach(e=>e.style.maxHeight=e.offsetHeight+'px');void r.offsetWidth;els.forEach(e=>e.classList.add('gone'));if(navigator.vibrate)navigator.vibrate(12);setTimeout(fin,460)}
 function editSavings(){modal('Target tabungan virtual',`${Object.entries(state.savings).map(([k,v],i)=>`<div class="field"><label>${esc(k)}</label><input type="number" min="0" id="sav-${i}" value="${v}"></div>`).join('')}<button class="primary" onclick="Object.keys(state.savings).forEach((k,i)=>state.savings[k]=Math.max(0,Number(document.getElementById('sav-'+i).value)||0));save();closeModal();render();toast('Target tabungan diperbarui.')">Simpan target</button>`)}
 function openSettings(){const row=(c,d,t,sub,act)=>`<button type="button" onclick="${act}" style="color:${c}">${stSvg(d)}<span style="color:var(--ink)"><b>${t}</b><small>${sub}</small></span></button>`;
-modal('Pengaturan',`<div class="st">${prefs()}${ntfCard()}<h4>Data kamu</h4><div class="st-card st-list st-in" style="--d:5">${row('#0B8A86','M12 4v11M7 10l5 5 5-5M5 20h14','Cadangkan data (JSON)','Simpan semua data ke satu file','exportData();stFlash(this)')}${row('#D96F00','M12 16V5M7 10l5-5 5 5M5 20h14','Pulihkan dari cadangan','Pilih file JSON dari HP',"document.getElementById('impf').click()")}${row('#2E7D32','M4 5h16v14H4zM4 10h16M10 10v9','Ekspor ke Excel (CSV)','Semua riwayat dalam satu tabel','exportCSV();stFlash(this)')}</div><input id="impf" type="file" accept=".json,application/json" hidden onchange="importData(this)">
+modal('Pengaturan',`<div class="st">${prefs()}${window.RizyNative?'<h4>Notifikasi</h4>':''}${ntfCard()}<h4>Data kamu</h4><div class="st-card st-list st-in" style="--d:5">${row('#0B8A86','M12 4v11M7 10l5 5 5-5M5 20h14','Cadangkan data (JSON)','Simpan semua data ke satu file','exportData();stFlash(this)')}${row('#D96F00','M12 16V5M7 10l5-5 5 5M5 20h14','Pulihkan dari cadangan','Pilih file JSON dari HP',"document.getElementById('impf').click()")}${row('#2E7D32','M4 5h16v14H4zM4 10h16M10 10v9','Ekspor ke Excel (CSV)','Semua riwayat dalam satu tabel','exportCSV();stFlash(this)')}</div><input id="impf" type="file" accept=".json,application/json" hidden onchange="importData(this)">
 <button type="button" class="st-reset" onclick="stAsk(true)">Reset semua data</button><div class="st-card st-conf st-in" id="stconf" hidden>Hapus semua data RizyFlow dari perangkat ini?<div><button type="button" onclick="stAsk(false)">Batal</button><button type="button" class="yes" onclick="resetData()">Ya, hapus</button></div></div>
 <p class="st-foot">Data tersimpan di HP ini. RizyFlow tidak terhubung langsung ke bank. Jangan masukkan PIN, password, atau nomor kartu.</p></div>`)}
 function exportData(){if(window.RizyNative&&RizyNative.saveFile){RizyNative.saveFile('rizyflow-backup.json','application/json',JSON.stringify(state,null,2));return}let blob=new Blob([JSON.stringify(state,null,2)],{type:'application/json'}),a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='rizyflow-backup.json';a.click();URL.revokeObjectURL(a.href)}
@@ -2297,7 +2318,7 @@ function ntfCard(){
  if(!window.RizyNative)return '';
  if(!ntfOK())return '<div class="card ntf"><b style="font-size:14px">Notifikasi</b><p class="sub">Perlu APK versi terbaru untuk notifikasi.</p></div>';
  let c=ntfCfg(),st=ntfSt();
- return `<div class="card ntf" id="ntfc" data-on="${c.on?1:0}"><div class="ntf-h"><div><b>Notifikasi</b><small>Pengingat dan peringatan langsung di HP, tanpa internet.</small></div><button type="button" class="ntfsw" role="switch" data-k="on" aria-checked="${!!c.on}" aria-label="Notifikasi" onclick="ntfToggle('on')"></button></div>
+ return `<div class="card ntf" id="ntfc" data-on="${c.on?1:0}"><div class="ntf-h"><div><b>Aktifkan notifikasi</b><small>Pengingat dan peringatan langsung di HP, tanpa internet.</small></div><button type="button" class="ntfsw" role="switch" data-k="on" aria-checked="${!!c.on}" aria-label="Notifikasi" onclick="ntfToggle('on')"></button></div>
 <div class="ntf-w" ${c.on&&st!=='on'?'':'hidden'}><span>Izin notifikasi mati di HP.</span><button type="button" onclick="RizyNative.requestNotif()">Buka pengaturan</button></div>
 <div class="ntf-b">${ntfRow('daily','Pengingat catat harian','Dilewati kalau hari ini sudah ada transaksi.',`<input type="time" id="ntft" value="${esc(c.time)}" ${c.daily?'':'disabled'} aria-label="Jam pengingat" onchange="ntfTime(this.value)">`)}${ntfRow('budget','Peringatan budget','Saat kategori mencapai 80% dan 100%.')}${ntfRow('weekly','Ringkasan mingguan &amp; bulanan','Minggu malam dan tanggal 1 pagi.')}
 <div class="ntf-l"><button type="button" onclick="ntfTest()">Kirim notifikasi tes</button>${typeof RizyNative.openBatterySettings==='function'?'<button type="button" onclick="RizyNative.openBatterySettings()">Pengingat telat? Atur baterai</button>':''}</div></div></div>`}
